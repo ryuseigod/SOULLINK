@@ -1,0 +1,793 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#193c32">
+<title>Soullink | Yoca Information Center</title>
+<style>
+:root {
+  --bg:#edf2e9;
+  --surface:#ffffff;
+  --text:#26372e;
+  --muted:#849187;
+  --main:#315c45;
+  --accent:#8eae76;
+  --line:#e4eae1;
+  --shadow:0 8px 28px rgba(35,65,45,.07);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,"Noto Sans JP",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+  width:245px;
+  background:#193c32;
+  color:white;
+  padding:28px 18px;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:10;
+  display:flex;
+  flex-direction:column;
+}
+.logo{padding:8px 10px 30px}
+.logo-small{font-size:10px;letter-spacing:3px;color:#a9c9a5}
+.logo h1{font-size:24px;margin:10px 0 5px}
+.logo p{font-size:11px;color:#c1d3c4;margin:0}
+.unofficial{
+  display:inline-block;
+  margin-top:13px;
+  padding:5px 9px;
+  border:1px solid #8db58b;
+  border-radius:4px;
+  color:#c9edbd;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.nav-label{
+  font-size:10px;
+  color:#91aa98;
+  letter-spacing:2px;
+  margin:10px 12px;
+}
+.nav-btn{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:14px 13px;
+  margin:3px 0;
+  background:transparent;
+  border:0;
+  color:#d0dfd3;
+  border-radius:9px;
+  text-align:left;
+  transition:.2s;
+  font-size:13px;
+}
+.nav-btn:hover,.nav-btn.active{
+  background:#315c45;
+  color:white;
+}
+.nav-number{font-size:10px;color:#9ab69d}
+.sidebar-bottom{
+  margin-top:auto;
+  padding:15px 10px 0;
+  border-top:1px solid #365548;
+  font-size:10px;
+  color:#9db2a1;
+  line-height:1.8;
+}
+
+/* MAIN */
+.main{
+  width:calc(100% - 245px);
+  margin-left:245px;
+  min-height:100vh;
+}
+.topbar{
+  height:62px;
+  background:rgba(255,255,255,.9);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 35px;
+}
+.topbar span{font-size:11px;color:var(--muted)}
+.topbar strong{font-size:12px;color:var(--main)}
+.content{
+  max-width:1150px;
+  margin:auto;
+  padding:30px 35px 70px;
+}
+
+/* HERO */
+.hero{
+  min-height:230px;
+  border-radius:17px;
+  padding:38px;
+  background:
+  linear-gradient(100deg,rgba(16,45,34,.93),rgba(30,73,48,.65)),
+  url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1400') center/cover;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  margin-bottom:30px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-tag{font-size:10px;letter-spacing:4px;color:#c6e3bd}
+.hero h2{font-size:43px;letter-spacing:5px;margin:12px 0}
+.hero p{font-size:12px;color:#d3e3d4;line-height:1.8}
+.hero-line{width:55px;height:3px;background:#b5d18c;margin-top:12px}
+
+/* SECTIONS */
+.page{display:none;animation:appear .3s ease}
+.page.active{display:block}
+@keyframes appear{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.section-heading{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin:35px 0 18px;
+}
+.section-heading h2{font-size:21px;margin:0}
+.section-heading p{font-size:10px;color:var(--muted);letter-spacing:2px;margin:6px 0 0}
+.section-count{font-size:11px;color:var(--muted)}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+.empty{
+  padding:35px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+.empty-icon{font-size:27px;margin-bottom:10px}
+
+/* ANNOUNCEMENT */
+.announce-list{display:grid;gap:12px}
+.announce-card{
+  background:white;
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:10px;
+  padding:17px 20px;
+  box-shadow:var(--shadow);
+}
+.announce-top{display:flex;align-items:center;gap:10px}
+.announce-date{font-size:10px;color:var(--muted)}
+.announce-tag{
+  font-size:9px;
+  padding:4px 8px;
+  border-radius:4px;
+  background:#eaf2e5;
+  color:#52764c;
+}
+.announce-card h3{font-size:14px;margin:12px 0 7px}
+.announce-card p{font-size:12px;color:#78847a;line-height:1.8;margin:0;white-space:pre-wrap}
+
+/* CHARACTER */
+.character-controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:20px;
+}
+.filter-btn{
+  border:1px solid var(--line);
+  background:white;
+  color:#69796d;
+  padding:9px 15px;
+  border-radius:7px;
+  font-size:11px;
+}
+.filter-btn.active{
+  background:var(--main);
+  color:white;
+  border-color:var(--main);
+}
+.character-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+.character-card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:11px;
+  overflow:hidden;
+  transition:.2s;
+  cursor:pointer;
+}
+.character-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+}
+.character-image{
+  height:145px;
+  background:#e8eee4;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#9aab98;
+  font-size:11px;
+}
+.character-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.character-info{padding:13px}
+.character-rarity{
+  font-size:9px;
+  color:#72905f;
+  letter-spacing:1px;
+}
+.character-info h3{font-size:13px;margin:7px 0}
+.character-info p{font-size:10px;color:var(--muted);margin:0}
+
+/* TUTORIAL */
+.tutorial-grid{display:grid;gap:13px}
+.tutorial-item{
+  display:flex;
+  gap:17px;
+  background:white;
+  border:1px solid var(--line);
+  padding:20px;
+  border-radius:11px;
+}
+.tutorial-number{
+  min-width:35px;
+  height:35px;
+  background:#eaf1e5;
+  color:#56764b;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  font-weight:bold;
+  font-size:13px;
+}
+.tutorial-item h3{font-size:13px;margin:2px 0 8px}
+.tutorial-item p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+
+/* SEARCH */
+.search-box{
+  display:flex;
+  gap:10px;
+  margin-bottom:22px;
+}
+.search-box input{
+  flex:1;
+  min-width:0;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:white;
+  outline:none;
+  font-size:12px;
+}
+.search-box input:focus{border-color:var(--accent)}
+.search-box button{
+  border:0;
+  background:var(--main);
+  color:white;
+  padding:0 22px;
+  border-radius:8px;
+  font-size:12px;
+}
+.search-result{display:grid;gap:10px}
+.result-card{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:13px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:9px;
+  cursor:pointer;
+}
+.result-image{
+  width:55px;height:55px;
+  background:#e8eee4;
+  border-radius:7px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  font-size:10px;color:#849187;
+}
+.result-image img{width:100%;height:100%;object-fit:cover}
+.result-card h3{font-size:12px;margin:0 0 5px}
+.result-card p{font-size:10px;color:var(--muted);margin:0}
+
+/* FOOTER */
+footer{
+  margin-top:55px;
+  padding:25px 10px;
+  border-top:1px solid var(--line);
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  line-height:2;
+}
+.mobile-menu{display:none}
+
+@media(max-width:1050px){
+  .character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .sidebar{
+    width:100%;
+    height:auto;
+    inset:auto 0 0 0;
+    padding:7px 5px;
+    flex-direction:row;
+    justify-content:space-around;
+    border-radius:14px 14px 0 0;
+  }
+  .logo,.nav-label,.sidebar-bottom{display:none}
+  .nav-btn{
+    width:auto;
+    padding:11px 9px;
+    flex-direction:column;
+    gap:4px;
+    margin:0;
+    font-size:9px;
+  }
+  .nav-number{display:none}
+  .main{width:100%;margin:0}
+  .topbar{height:52px;padding:0 18px}
+  .content{padding:18px 15px 100px}
+  .hero{min-height:190px;padding:25px}
+  .hero h2{font-size:34px}
+  .section-heading h2{font-size:18px}
+  .character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .character-image{height:120px}
+  .panel{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-small">YOCA INFORMATION CENTER</div>
+    <h1>Soullink</h1>
+    <p>Unofficial Fan Site</p>
+    <div class="unofficial">UNOFFICIAL</div>
+  </div>
+
+  <div class="nav-label">INFORMATION</div>
+  <button class="nav-btn active" data-page="announce">
+    <span class="nav-number">01</span> ANNOUNCE
+  </button>
+  <button class="nav-btn" data-page="character">
+    <span class="nav-number">02</span> CHARACTER
+  </button>
+  <button class="nav-btn" data-page="tutorial">
+    <span class="nav-number">03</span> TUTORIAL
+  </button>
+  <button class="nav-btn" data-page="search">
+    <span class="nav-number">04</span> SEARCH
+  </button>
+
+  <div class="sidebar-bottom">
+    GAME CREATOR<br>
+    Neverty 様<br>
+    SITE CREATOR<br>
+    Yoca
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <header class="topbar">
+    <strong>SOULLINK INFORMATION</strong>
+    <span>UNOFFICIAL FAN SITE</span>
+  </header>
+
+  <div class="content">
+
+    <section class="hero">
+      <div class="hero-tag">EXPLORE THE WORLD OF NATURE</div>
+      <h2>SOULLINK</h2>
+      <p>Discover characters, explore environments<br>
+      and find everything you need.</p>
+      <div class="hero-line"></div>
+    </section>
+
+    <!-- ANNOUNCE -->
+    <section class="page active" id="announce">
+      <div class="section-heading">
+        <div>
+          <h2>ANNOUNCE</h2>
+          <p>最新情報・アップデート・イベント</p>
+        </div>
+        <span class="section-count">01 / 04</span>
+      </div>
+
+      <div class="announce-list" id="announceList">
+        <div class="empty">
+          <div class="empty-icon">🌿</div>
+          現在、お知らせはありません。<br>
+          新しい情報が公開され次第、こちらに掲載します。
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARACTER -->
+    <section class="page" id="character">
+      <div class="section-heading">
+        <div>
+          <h2>CHARACTER</h2>
+          <p>キャラクター一覧</p>
+        </div>
+        <span class="section-count" id="characterCount">0 CHARACTERS</span>
+      </div>
+
+      <div class="character-controls" id="filters">
+        <button class="filter-btn active" data-filter="ALL">ALL</button>
+      </div>
+
+      <div class="character-grid" id="characterGrid">
+        <div class="empty" style="grid-column:1/-1">
+          <div class="empty-icon">🌲</div>
+          キャラクター情報はまだ登録されていません。
+        </div>
+      </div>
+    </section>
+
+    <!-- TUTORIAL -->
+    <section class="page" id="tutorial">
+      <div class="section-heading">
+        <div>
+          <h2>TUTORIAL</h2>
+          <p>ゲーム攻略・初心者ガイド</p>
+        </div>
+        <span class="section-count">03 / 04</span>
+      </div>
+
+      <div class="tutorial-grid" id="tutorialList">
+        <div class="empty">
+          <div class="empty-icon">📖</div>
+          チュートリアルは準備中です。
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="page" id="search">
+      <div class="section-heading">
+        <div>
+          <h2>SEARCH</h2>
+          <p>キャラクター検索</p>
+        </div>
+        <span class="section-count">04 / 04</span>
+      </div>
+
+      <div class="panel">
+        <div class="search-box">
+          <input id="searchInput" type="search"
+          placeholder="キャラクター名を入力...">
+          <button id="searchButton">SEARCH</button>
+        </div>
+        <div id="searchResults">
+          <div class="empty">
+            キャラクター名を入力して検索してください。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Yoca Information Center</strong><br>
+      UNOFFICIAL FAN SITE（非公式ファンサイト）<br>
+      本サイトはファンが制作した非公式サイトであり、
+      ゲーム運営とは関係ありません。<br>
+      掲載情報は古い場合や誤っている場合があります。
+      正確な情報はゲーム内および公式コミュニティをご確認ください。<br>
+      Game Creator : Neverty 様<br>
+      Website Creator : Yoca
+    </footer>
+
+  </div>
+</main>
+</div>
+
+<script>
+// =====================================
+// DATA
+// ここにキャラクター・お知らせなどを追加
+// =====================================
+
+// キャラクター
+// imageには画像URLを設定できます。
+// categoryはマップ名、rarityはレアリティです。
+const characters = [
+  /*
+  {
+    name: "キャラクター名",
+    category: "FOREST",
+    rarity: "SECRET",
+    image: "",
+    description: "説明"
+  }
+  */
+];
+
+// お知らせ（上にあるものほど新しい）
+const announcements = [
+  /*
+  {
+    date: "2026.12.14",
+    tag: "UPDATE",
+    title: "アップデート情報",
+    description: "お知らせ内容"
+  }
+  */
+];
+
+// チュートリアル
+const tutorials = [
+  /*
+  {
+    title: "ゲームの始め方",
+    description: "ここに説明を追加します。"
+  }
+  */
+];
+
+// =====================================
+// PAGE NAVIGATION
+// =====================================
+const navButtons = document.querySelectorAll(".nav-btn");
+const pages = document.querySelectorAll(".page");
+
+function showPage(pageName) {
+  pages.forEach(page => {
+    page.classList.toggle("active", page.id === pageName);
+  });
+
+  navButtons.forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === pageName
+    );
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+navButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+
+// =====================================
+// ANNOUNCEMENTS
+// =====================================
+function renderAnnouncements() {
+  const list = document.getElementById("announceList");
+
+  if (!announcements.length) return;
+
+  list.innerHTML = announcements.map(item => `
+    <article class="announce-card">
+      <div class="announce-top">
+        <span class="announce-date">${escapeHTML(item.date)}</span>
+        <span class="announce-tag">${escapeHTML(item.tag)}</span>
+      </div>
+      <h3>${escapeHTML(item.title)}</h3>
+      <p>${escapeHTML(item.description)}</p>
+    </article>
+  `).join("");
+}
+
+// =====================================
+// CHARACTER
+// =====================================
+let currentFilter = "ALL";
+
+function renderCharacters() {
+  const grid = document.getElementById("characterGrid");
+  const count = document.getElementById("characterCount");
+  const filters = document.getElementById("filters");
+
+  const categories = [...new Set(
+    characters.map(character => character.category)
+  )];
+
+  filters.innerHTML = `
+    <button class="filter-btn ${currentFilter === "ALL" ? "active" : ""}"
+    data-filter="ALL">ALL</button>
+    ${categories.map(category => `
+      <button class="filter-btn ${
+        currentFilter === category ? "active" : ""
+      }" data-filter="${escapeHTML(category)}">
+        ${escapeHTML(category)}
+      </button>
+    `).join("")}
+  `;
+
+  filters.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+      currentFilter = button.dataset.filter;
+      renderCharacters();
+    });
+  });
+
+  const filtered = currentFilter === "ALL"
+    ? characters
+    : characters.filter(c => c.category === currentFilter);
+
+  count.textContent = `${filtered.length} CHARACTERS`;
+
+  if (!filtered.length) {
+    grid.innerHTML = `
+      <div class="empty" style="grid-column:1/-1">
+        <div class="empty-icon">🌿</div>
+        キャラクター情報はまだ登録されていません。
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((character, index) => `
+    <article class="character-card"
+    data-index="${characters.indexOf(character)}">
+      <div class="character-image">
+        ${character.image
+          ? `<img src="${escapeHTML(character.image)}"
+             alt="${escapeHTML(character.name)}"
+             loading="lazy">`
+          : "NO IMAGE"}
+      </div>
+      <div class="character-info">
+        <div class="character-rarity">
+          ${escapeHTML(character.rarity)}
+        </div>
+        <h3>${escapeHTML(character.name)}</h3>
+        <p>${escapeHTML(character.category)}</p>
+      </div>
+    </article>
+  `).join("");
+
+  grid.querySelectorAll(".character-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const character = characters[Number(card.dataset.index)];
+      alert(
+        character.name + "\n" +
+        character.category + "\n" +
+        character.rarity + "\n\n" +
+        (character.description || "説明はありません。")
+      );
+    });
+  });
+}
+
+// =====================================
+// TUTORIAL
+// =====================================
+function renderTutorials() {
+  const list = document.getElementById("tutorialList");
+
+  if (!tutorials.length) return;
+
+  list.innerHTML = tutorials.map((item, index) => `
+    <article class="tutorial-item">
+      <div class="tutorial-number">
+        ${String(index + 1).padStart(2,"0")}
+      </div>
+      <div>
+        <h3>${escapeHTML(item.title)}</h3>
+        <p>${escapeHTML(item.description)}</p>
+      </div>
+    </article>
+  `).join("");
+}
+
+// =====================================
+// SEARCH
+// =====================================
+function searchCharacters() {
+  const query = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
+
+  const results = document.getElementById("searchResults");
+
+  if (!query) {
+    results.innerHTML = `
+      <div class="empty">検索ワードを入力してください。</div>`;
+    return;
+  }
+
+  const matched = characters.filter(character =>
+    character.name.toLowerCase().includes(query) ||
+    character.category.toLowerCase().includes(query) ||
+    character.rarity.toLowerCase().includes(query)
+  );
+
+  if (!matched.length) {
+    results.innerHTML = `
+      <div class="empty">
+        該当するキャラクターは見つかりませんでした。
+      </div>`;
+    return;
+  }
+
+  results.innerHTML = `
+    <p style="font-size:11px;color:#849187;margin-bottom:12px">
+      ${matched.length}件見つかりました
+    </p>
+    <div class="search-result">
+      ${matched.map(character => `
+        <article class="result-card">
+          <div class="result-image">
+            ${character.image
+              ? `<img src="${escapeHTML(character.image)}" alt="">`
+              : "NO IMAGE"}
+          </div>
+          <div>
+            <h3>${escapeHTML(character.name)}</h3>
+            <p>
+              ${escapeHTML(character.category)}
+              ・${escapeHTML(character.rarity)}
+            </p>
+          </div>
+        </article>
+      `).join("")}
+    </div>`;
+}
+
+document.getElementById("searchButton")
+  .addEventListener("click", searchCharacters);
+
+document.getElementById("searchInput")
+  .addEventListener("keydown", event => {
+    if (event.key === "Enter") searchCharacters();
+  });
+
+// =====================================
+// SECURITY
+// =====================================
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+// INITIALIZE
+renderAnnouncements();
+renderCharacters();
+renderTutorials();
+</script>
+
+</body>
+</html>
