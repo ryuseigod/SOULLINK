@@ -4,581 +4,1367 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#193c32">
-<title>Soullink | Yoca Information Center</title>
+<meta name="theme-color" content="#14271f">
+<title>SOULLINK | Yoca Information Center</title>
 <style>
-:root {
-  --bg:#edf2e9;
-  --surface:#ffffff;
-  --text:#26372e;
-  --muted:#849187;
-  --main:#315c45;
-  --accent:#8eae76;
-  --line:#e4eae1;
-  --shadow:0 8px 28px rgba(35,65,45,.07);
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#f4f5f0;
+  --white:#fff;
+  --dark:#14271f;
+  --dark2:#1d3529;
+  --green:#527b5c;
+  --green2:#789879;
+  --light:#e9eee6;
+  --text:#25342a;
+  --muted:#8a948a;
+  --border:#e7eae3;
+  --shadow:0 8px 30px rgba(24,46,31,.055);
+  --sidebar:258px;
 }
+
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
-  font-family:Arial,"Noto Sans JP",sans-serif;
+  font-family:'DM Sans','Noto Sans JP',sans-serif;
   background:var(--bg);
   color:var(--text);
 }
 button,input{font:inherit}
 button{cursor:pointer}
-.layout{display:flex;min-height:100vh}
+a{color:inherit;text-decoration:none}
 
 /* SIDEBAR */
+
 .sidebar{
-  width:245px;
-  background:#193c32;
-  color:white;
-  padding:28px 18px;
+  width:var(--sidebar);
   position:fixed;
-  inset:0 auto 0 0;
-  z-index:10;
+  left:0;
+  top:0;
+  bottom:0;
+  background:var(--dark);
+  color:white;
+  z-index:100;
   display:flex;
   flex-direction:column;
+  padding:28px 19px 20px;
+  overflow-y:auto;
 }
-.logo{padding:8px 10px 30px}
-.logo-small{font-size:10px;letter-spacing:3px;color:#a9c9a5}
-.logo h1{font-size:24px;margin:10px 0 5px}
-.logo p{font-size:11px;color:#c1d3c4;margin:0}
-.unofficial{
-  display:inline-block;
-  margin-top:13px;
-  padding:5px 9px;
-  border:1px solid #8db58b;
-  border-radius:4px;
-  color:#c9edbd;
+
+.brand{
+  padding:5px 10px 28px;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  margin-bottom:22px;
+}
+.brand-small{
+  font-size:9px;
+  letter-spacing:2.6px;
+  color:#91a994;
+  font-weight:700;
+}
+.brand-name{
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-top:12px;
+}
+.brand-sub{
   font-size:10px;
+  color:#9baea0;
+  margin-top:5px;
   letter-spacing:1px;
 }
-.nav-label{
-  font-size:10px;
-  color:#91aa98;
-  letter-spacing:2px;
-  margin:10px 12px;
+.unofficial{
+  display:inline-block;
+  margin-top:15px;
+  font-size:9px;
+  letter-spacing:1.5px;
+  border:1px solid #64836b;
+  padding:6px 10px;
+  color:#c4dfc5;
+  border-radius:3px;
 }
-.nav-btn{
+
+.nav-heading{
+  font-size:9px;
+  letter-spacing:2px;
+  color:#779080;
+  padding:0 12px;
+  margin:13px 0 9px;
+}
+.nav-list{
+  display:grid;
+  gap:4px;
+}
+.nav-button{
+  width:100%;
   display:flex;
   align-items:center;
-  gap:12px;
-  width:100%;
-  padding:14px 13px;
-  margin:3px 0;
-  background:transparent;
+  gap:13px;
   border:0;
-  color:#d0dfd3;
-  border-radius:9px;
+  border-radius:7px;
+  padding:12px 13px;
+  background:transparent;
+  color:#b5c4b8;
   text-align:left;
+  font-size:12px;
+  font-weight:600;
   transition:.2s;
-  font-size:13px;
 }
-.nav-btn:hover,.nav-btn.active{
-  background:#315c45;
+.nav-button:hover{
+  background:rgba(255,255,255,.07);
   color:white;
 }
-.nav-number{font-size:10px;color:#9ab69d}
+.nav-button.active{
+  background:#345440;
+  color:white;
+}
+.nav-icon{
+  width:20px;
+  text-align:center;
+  font-size:15px;
+}
+.nav-number{
+  margin-left:auto;
+  color:#829789;
+  font-size:9px;
+}
 .sidebar-bottom{
   margin-top:auto;
-  padding:15px 10px 0;
-  border-top:1px solid #365548;
+  border-top:1px solid rgba(255,255,255,.09);
+  padding:18px 10px 0;
   font-size:10px;
-  color:#9db2a1;
-  line-height:1.8;
+  color:#8da194;
+  line-height:2;
 }
 
 /* MAIN */
+
 .main{
-  width:calc(100% - 245px);
-  margin-left:245px;
+  margin-left:var(--sidebar);
   min-height:100vh;
 }
 .topbar{
-  height:62px;
-  background:rgba(255,255,255,.9);
-  border-bottom:1px solid var(--line);
+  height:65px;
+  background:rgba(255,255,255,.94);
+  border-bottom:1px solid var(--border);
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 35px;
+  padding:0 43px;
+  position:sticky;
+  top:0;
+  z-index:50;
 }
-.topbar span{font-size:11px;color:var(--muted)}
-.topbar strong{font-size:12px;color:var(--main)}
+.breadcrumb{
+  font-size:11px;
+  color:var(--muted);
+}
+.breadcrumb strong{
+  color:var(--text);
+}
+.top-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.status{
+  font-size:9px;
+  letter-spacing:1.5px;
+  color:var(--green);
+  font-weight:700;
+}
+.status-dot{
+  display:inline-block;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#7eae79;
+  margin-right:6px;
+}
+
 .content{
-  max-width:1150px;
+  max-width:1450px;
+  padding:32px 43px 65px;
   margin:auto;
-  padding:30px 35px 70px;
 }
 
 /* HERO */
+
 .hero{
-  min-height:230px;
-  border-radius:17px;
-  padding:38px;
-  background:
-  linear-gradient(100deg,rgba(16,45,34,.93),rgba(30,73,48,.65)),
-  url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1400') center/cover;
-  color:white;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  margin-bottom:30px;
+  min-height:340px;
+  border-radius:12px;
   position:relative;
   overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(13,35,24,.92),rgba(17,42,28,.55)),
+    url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1800&q=85') center 48%/cover;
+  color:white;
+  display:flex;
+  align-items:center;
+  padding:55px;
+  margin-bottom:36px;
 }
-.hero-tag{font-size:10px;letter-spacing:4px;color:#c6e3bd}
-.hero h2{font-size:43px;letter-spacing:5px;margin:12px 0}
-.hero p{font-size:12px;color:#d3e3d4;line-height:1.8}
-.hero-line{width:55px;height:3px;background:#b5d18c;margin-top:12px}
+.hero-content{
+  position:relative;
+  z-index:2;
+}
+.hero-eyebrow{
+  color:#b5d1ae;
+  font-size:10px;
+  letter-spacing:4px;
+  font-weight:700;
+}
+.hero h1{
+  font-size:clamp(42px,6vw,72px);
+  letter-spacing:7px;
+  margin:17px 0 8px;
+  line-height:1.1;
+  font-weight:800;
+}
+.hero-sub{
+  font-size:12px;
+  letter-spacing:2px;
+  color:#d0dfd1;
+}
+.hero-line{
+  height:2px;
+  width:65px;
+  background:#a9c99d;
+  margin:24px 0;
+}
+.hero-description{
+  font-size:12px;
+  color:#d1dfd3;
+  line-height:2;
+  max-width:460px;
+}
 
-/* SECTIONS */
-.page{display:none;animation:appear .3s ease}
+/* PAGE */
+
+.page{
+  display:none;
+  animation:fade .25s ease;
+}
 .page.active{display:block}
-@keyframes appear{
-  from{opacity:0;transform:translateY(7px)}
+@keyframes fade{
+  from{opacity:0;transform:translateY(5px)}
   to{opacity:1;transform:translateY(0)}
 }
-.section-heading{
+
+.page-header{
   display:flex;
   align-items:end;
   justify-content:space-between;
-  margin:35px 0 18px;
+  gap:20px;
+  margin:10px 0 27px;
 }
-.section-heading h2{font-size:21px;margin:0}
-.section-heading p{font-size:10px;color:var(--muted);letter-spacing:2px;margin:6px 0 0}
-.section-count{font-size:11px;color:var(--muted)}
-.panel{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:22px;
-  box-shadow:var(--shadow);
+.page-title{
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin:0;
 }
-.empty{
-  padding:35px 15px;
-  text-align:center;
+.page-description{
+  font-size:11px;
   color:var(--muted);
-  font-size:12px;
-  line-height:2;
+  margin-top:8px;
 }
-.empty-icon{font-size:27px;margin-bottom:10px}
+.page-index{
+  font-size:10px;
+  color:#9aa69a;
+  letter-spacing:2px;
+  white-space:nowrap;
+}
+.section-title{
+  font-size:15px;
+  font-weight:700;
+  margin:0 0 16px;
+}
+.section-caption{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+}
 
-/* ANNOUNCEMENT */
-.announce-list{display:grid;gap:12px}
-.announce-card{
+/* PANELS */
+
+.panel{
   background:white;
-  border:1px solid var(--line);
-  border-left:4px solid var(--accent);
+  border:1px solid var(--border);
   border-radius:10px;
-  padding:17px 20px;
   box-shadow:var(--shadow);
 }
-.announce-top{display:flex;align-items:center;gap:10px}
-.announce-date{font-size:10px;color:var(--muted)}
-.announce-tag{
-  font-size:9px;
-  padding:4px 8px;
-  border-radius:4px;
-  background:#eaf2e5;
-  color:#52764c;
-}
-.announce-card h3{font-size:14px;margin:12px 0 7px}
-.announce-card p{font-size:12px;color:#78847a;line-height:1.8;margin:0;white-space:pre-wrap}
-
-/* CHARACTER */
-.character-controls{
+.empty-panel{
+  min-height:210px;
   display:flex;
-  flex-wrap:wrap;
-  gap:9px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:30px;
+  text-align:center;
+}
+.empty-icon{
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#f0f3ed;
+  color:#718b72;
+  font-size:21px;
+  margin-bottom:15px;
+}
+.empty-title{
+  font-size:13px;
+  font-weight:700;
+}
+.empty-text{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.8;
+  margin-top:8px;
+}
+
+/* HOME */
+
+.home-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:20px;
+  margin-top:30px;
+}
+.home-panel{
+  padding:22px;
+}
+.home-panel-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
   margin-bottom:20px;
 }
-.filter-btn{
-  border:1px solid var(--line);
-  background:white;
-  color:#69796d;
-  padding:9px 15px;
-  border-radius:7px;
-  font-size:11px;
+.home-panel-head h3{
+  font-size:13px;
+  margin:0;
 }
-.filter-btn.active{
-  background:var(--main);
-  color:white;
-  border-color:var(--main);
+.view-all{
+  color:var(--green);
+  font-size:10px;
+  font-weight:700;
+  border:0;
+  background:none;
 }
-.character-grid{
+.quick-grid{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-top:20px;
 }
-.character-card{
+.quick-card{
   background:white;
-  border:1px solid var(--line);
-  border-radius:11px;
-  overflow:hidden;
+  border:1px solid var(--border);
+  padding:20px 16px;
+  border-radius:9px;
   transition:.2s;
   cursor:pointer;
 }
-.character-card:hover{
-  transform:translateY(-4px);
+.quick-card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
+  border-color:#a8bba5;
+}
+.quick-icon{
+  font-size:22px;
+  margin-bottom:13px;
+}
+.quick-title{
+  font-size:12px;
+  font-weight:700;
+}
+.quick-description{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+/* DATABASE */
+
+.database-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+.database-card{
+  padding:21px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  transition:.2s;
+  cursor:pointer;
+}
+.database-card:hover{
+  border-color:#9caf98;
+  transform:translateY(-2px);
+}
+.database-card .db-icon{
+  font-size:22px;
+  margin-bottom:16px;
+}
+.database-card h3{
+  font-size:13px;
+  margin:0;
+}
+.database-card p{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+  margin:7px 0 0;
+}
+
+/* SEARCH */
+
+.search-area{
+  padding:24px;
+}
+.search-input-wrap{
+  display:flex;
+  gap:10px;
+}
+.search-input{
+  width:100%;
+  border:1px solid var(--border);
+  outline:none;
+  padding:15px;
+  border-radius:7px;
+  background:#fafbf9;
+  color:var(--text);
+  font-size:12px;
+  transition:.2s;
+}
+.search-input:focus{
+  border-color:#8aa68a;
+  background:white;
+}
+.search-button{
+  padding:0 24px;
+  border:0;
+  border-radius:7px;
+  color:white;
+  background:var(--dark2);
+  font-size:11px;
+  font-weight:700;
+}
+.search-types{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:17px;
+}
+.type-button{
+  background:#f3f5f1;
+  color:#667467;
+  border:1px solid var(--border);
+  padding:8px 13px;
+  font-size:10px;
+  border-radius:5px;
+}
+.type-button.active{
+  background:var(--dark2);
+  color:white;
+  border-color:var(--dark2);
+}
+.search-results{
+  margin-top:20px;
+}
+.result-row{
+  display:flex;
+  align-items:center;
+  padding:14px;
+  gap:14px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:7px;
+  margin-bottom:8px;
+}
+.result-image{
+  width:48px;
+  height:48px;
+  background:#edf1e9;
+  border-radius:6px;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+}
+.result-name{
+  font-size:12px;
+  font-weight:700;
+}
+.result-type{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+/* CHARACTER / ITEM FILTERS */
+
+.filter-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:20px;
+}
+.filter-button{
+  border:1px solid var(--border);
+  background:white;
+  border-radius:5px;
+  padding:9px 14px;
+  color:#667467;
+  font-size:10px;
+}
+.filter-button.active{
+  background:var(--dark2);
+  border-color:var(--dark2);
+  color:white;
+}
+.data-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+.data-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.2s;
+}
+.data-card:hover{
+  transform:translateY(-3px);
   box-shadow:var(--shadow);
 }
-.character-image{
+.data-card-image{
   height:145px;
-  background:#e8eee4;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  color:#9aab98;
+  background:#e9eee6;
+  display:grid;
+  place-items:center;
+  color:#a0ada0;
   font-size:11px;
+  overflow:hidden;
 }
-.character-image img{
+.data-card-image img{
   width:100%;
   height:100%;
   object-fit:cover;
 }
-.character-info{padding:13px}
-.character-rarity{
+.data-card-info{padding:13px}
+.data-card-category{
+  color:var(--green);
   font-size:9px;
-  color:#72905f;
-  letter-spacing:1px;
+  font-weight:700;
 }
-.character-info h3{font-size:13px;margin:7px 0}
-.character-info p{font-size:10px;color:var(--muted);margin:0}
+.data-card-name{
+  font-size:12px;
+  font-weight:700;
+  margin-top:7px;
+}
+.data-card-description{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:6px;
+}
 
-/* TUTORIAL */
-.tutorial-grid{display:grid;gap:13px}
-.tutorial-item{
-  display:flex;
-  gap:17px;
-  background:white;
-  border:1px solid var(--line);
-  padding:20px;
-  border-radius:11px;
-}
-.tutorial-number{
-  min-width:35px;
-  height:35px;
-  background:#eaf1e5;
-  color:#56764b;
-  border-radius:8px;
+/* WORLD */
+
+.world-grid{
   display:grid;
-  place-items:center;
-  font-weight:bold;
-  font-size:13px;
-}
-.tutorial-item h3{font-size:13px;margin:2px 0 8px}
-.tutorial-item p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
-
-/* SEARCH */
-.search-box{
-  display:flex;
-  gap:10px;
-  margin-bottom:22px;
-}
-.search-box input{
-  flex:1;
-  min-width:0;
-  padding:14px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:white;
-  outline:none;
-  font-size:12px;
-}
-.search-box input:focus{border-color:var(--accent)}
-.search-box button{
-  border:0;
-  background:var(--main);
-  color:white;
-  padding:0 22px;
-  border-radius:8px;
-  font-size:12px;
-}
-.search-result{display:grid;gap:10px}
-.result-card{
-  display:flex;
-  align-items:center;
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:15px;
-  padding:13px;
-  background:white;
-  border:1px solid var(--line);
+}
+.world-card{
+  min-height:180px;
   border-radius:9px;
+  overflow:hidden;
+  position:relative;
+  background:#263b2d;
   cursor:pointer;
 }
-.result-image{
-  width:55px;height:55px;
-  background:#e8eee4;
-  border-radius:7px;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  font-size:10px;color:#849187;
+.world-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  opacity:.75;
+  transition:.3s;
 }
-.result-image img{width:100%;height:100%;object-fit:cover}
-.result-card h3{font-size:12px;margin:0 0 5px}
-.result-card p{font-size:10px;color:var(--muted);margin:0}
+.world-card:hover img{
+  transform:scale(1.04);
+  opacity:.95;
+}
+.world-card span{
+  position:absolute;
+  bottom:17px;
+  left:17px;
+  color:white;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+/* TUTORIAL / ANNOUNCE / EVENT */
+
+.list-layout{
+  display:grid;
+  gap:12px;
+}
+.list-entry{
+  background:white;
+  border:1px solid var(--border);
+  padding:19px 21px;
+  border-radius:8px;
+}
+.list-entry h3{
+  font-size:13px;
+  margin:0 0 8px;
+}
+.list-entry p{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.8;
+  margin:0;
+}
+.entry-date{
+  font-size:9px;
+  color:var(--green);
+  margin-bottom:9px;
+}
+
+/* ABOUT */
+
+.about-block{
+  padding:25px;
+  margin-bottom:15px;
+}
+.about-block h3{
+  font-size:13px;
+  margin:0 0 12px;
+}
+.about-block p{
+  color:#758076;
+  font-size:11px;
+  line-height:2;
+  margin:0;
+}
 
 /* FOOTER */
-footer{
-  margin-top:55px;
-  padding:25px 10px;
-  border-top:1px solid var(--line);
-  text-align:center;
+
+.footer{
+  margin-top:60px;
+  border-top:1px solid var(--border);
+  padding:26px 0 10px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
   color:var(--muted);
   font-size:10px;
   line-height:2;
 }
-.mobile-menu{display:none}
+.footer strong{color:var(--text)}
 
-@media(max-width:1050px){
-  .character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* MOBILE */
+
+.mobile-header{display:none}
+
+@media(max-width:1100px){
+  .content{padding-left:27px;padding-right:27px}
+  .topbar{padding:0 27px}
+  .data-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media(max-width:700px){
+@media(max-width:760px){
+  :root{--sidebar:0px}
   .sidebar{
+    top:auto;
+    bottom:0;
+    left:0;
+    right:0;
     width:100%;
-    height:auto;
-    inset:auto 0 0 0;
-    padding:7px 5px;
+    height:68px;
+    padding:5px 5px calc(5px + env(safe-area-inset-bottom));
     flex-direction:row;
     justify-content:space-around;
-    border-radius:14px 14px 0 0;
+    overflow:visible;
+    border-top:1px solid rgba(255,255,255,.1);
   }
-  .logo,.nav-label,.sidebar-bottom{display:none}
-  .nav-btn{
-    width:auto;
-    padding:11px 9px;
+  .brand,.nav-heading,.sidebar-bottom{display:none}
+  .nav-list{
+    width:100%;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    gap:1px;
+  }
+  .nav-button{
+    flex:1;
+    padding:9px 2px;
     flex-direction:column;
-    gap:4px;
-    margin:0;
-    font-size:9px;
+    justify-content:center;
+    gap:5px;
+    font-size:8px;
+    border-radius:5px;
+  }
+  .nav-icon{
+    font-size:17px;
+    width:auto;
   }
   .nav-number{display:none}
-  .main{width:100%;margin:0}
-  .topbar{height:52px;padding:0 18px}
-  .content{padding:18px 15px 100px}
-  .hero{min-height:190px;padding:25px}
-  .hero h2{font-size:34px}
-  .section-heading h2{font-size:18px}
-  .character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .character-image{height:120px}
-  .panel{padding:15px}
+  .main{margin-left:0}
+  .topbar{
+    height:52px;
+    padding:0 17px;
+  }
+  .content{
+    padding:18px 15px 100px;
+  }
+  .hero{
+    min-height:250px;
+    padding:28px 23px;
+    margin-bottom:27px;
+    background-position:center;
+  }
+  .hero h1{
+    font-size:43px;
+    letter-spacing:4px;
+  }
+  .hero-eyebrow{font-size:8px;letter-spacing:2px}
+  .hero-description{font-size:10px}
+  .page-title{font-size:21px}
+  .page-header{margin-bottom:20px}
+  .home-grid{grid-template-columns:1fr;gap:13px}
+  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .quick-card{padding:15px 12px}
+  .database-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .database-card{padding:15px}
+  .data-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .data-card-image{height:120px}
+  .world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .world-card,.world-card img{height:135px;min-height:135px}
+  .search-area{padding:15px}
+  .search-input-wrap{gap:6px}
+  .search-button{padding:0 15px}
+  .footer{flex-direction:column;gap:8px}
+}
+@media(max-width:370px){
+  .nav-button{font-size:7px}
+  .hero h1{font-size:36px}
+  .data-card-image{height:100px}
 }
 </style>
 </head>
+
 <body>
 
-<div class="layout">
-
 <!-- SIDEBAR -->
+
 <aside class="sidebar">
-  <div class="logo">
-    <div class="logo-small">YOCA INFORMATION CENTER</div>
-    <h1>Soullink</h1>
-    <p>Unofficial Fan Site</p>
-    <div class="unofficial">UNOFFICIAL</div>
+
+  <div class="brand">
+    <div class="brand-small">YOCA INFORMATION CENTER</div>
+    <div class="brand-name">SOULLINK</div>
+    <div class="brand-sub">WORLD DATABASE</div>
+    <div class="unofficial">UNOFFICIAL FAN SITE</div>
   </div>
 
-  <div class="nav-label">INFORMATION</div>
-  <button class="nav-btn active" data-page="announce">
-    <span class="nav-number">01</span> ANNOUNCE
-  </button>
-  <button class="nav-btn" data-page="character">
-    <span class="nav-number">02</span> CHARACTER
-  </button>
-  <button class="nav-btn" data-page="tutorial">
-    <span class="nav-number">03</span> TUTORIAL
-  </button>
-  <button class="nav-btn" data-page="search">
-    <span class="nav-number">04</span> SEARCH
-  </button>
+  <div class="nav-heading">MAIN MENU</div>
+
+  <nav class="nav-list">
+
+    <button class="nav-button active" data-page="home">
+      <span class="nav-icon">⌂</span>
+      HOME
+      <span class="nav-number">01</span>
+    </button>
+
+    <button class="nav-button" data-page="announce">
+      <span class="nav-icon">▤</span>
+      ANNOUNCE
+      <span class="nav-number">02</span>
+    </button>
+
+    <button class="nav-button" data-page="character">
+      <span class="nav-icon">♙</span>
+      CHARACTER
+      <span class="nav-number">03</span>
+    </button>
+
+    <button class="nav-button" data-page="items">
+      <span class="nav-icon">◇</span>
+      ITEMS
+      <span class="nav-number">04</span>
+    </button>
+
+    <button class="nav-button" data-page="search">
+      <span class="nav-icon">⌕</span>
+      SEARCH
+      <span class="nav-number">05</span>
+    </button>
+
+    <button class="nav-button" data-page="world">
+      <span class="nav-icon">◎</span>
+      WORLD
+      <span class="nav-number">06</span>
+    </button>
+
+    <button class="nav-button" data-page="tutorial">
+      <span class="nav-icon">▣</span>
+      TUTORIAL
+      <span class="nav-number">07</span>
+    </button>
+
+    <button class="nav-button" data-page="event">
+      <span class="nav-icon">✧</span>
+      EVENT
+      <span class="nav-number">08</span>
+    </button>
+
+    <button class="nav-button" data-page="database">
+      <span class="nav-icon">▦</span>
+      DATABASE
+      <span class="nav-number">09</span>
+    </button>
+
+    <button class="nav-button" data-page="about">
+      <span class="nav-icon">ⓘ</span>
+      ABOUT
+      <span class="nav-number">10</span>
+    </button>
+
+  </nav>
 
   <div class="sidebar-bottom">
-    GAME CREATOR<br>
-    Neverty 様<br>
-    SITE CREATOR<br>
-    Yoca
+    SOULLINK<br>
+    Game Creator : Neverty 様<br>
+    Website : Yoca
   </div>
+
 </aside>
 
+
 <!-- MAIN -->
+
 <main class="main">
+
   <header class="topbar">
-    <strong>SOULLINK INFORMATION</strong>
-    <span>UNOFFICIAL FAN SITE</span>
+    <div class="breadcrumb">
+      SOULLINK <span style="color:#c0c8c0"> / </span>
+      <strong id="breadcrumbName">HOME</strong>
+    </div>
+
+    <div class="top-right">
+      <span class="status">
+        <span class="status-dot"></span>
+        INFORMATION CENTER
+      </span>
+    </div>
   </header>
+
 
   <div class="content">
 
+    <!-- HERO -->
+
     <section class="hero">
-      <div class="hero-tag">EXPLORE THE WORLD OF NATURE</div>
-      <h2>SOULLINK</h2>
-      <p>Discover characters, explore environments<br>
-      and find everything you need.</p>
-      <div class="hero-line"></div>
-    </section>
-
-    <!-- ANNOUNCE -->
-    <section class="page active" id="announce">
-      <div class="section-heading">
-        <div>
-          <h2>ANNOUNCE</h2>
-          <p>最新情報・アップデート・イベント</p>
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          YOCA INFORMATION CENTER
         </div>
-        <span class="section-count">01 / 04</span>
-      </div>
 
-      <div class="announce-list" id="announceList">
-        <div class="empty">
-          <div class="empty-icon">🌿</div>
-          現在、お知らせはありません。<br>
-          新しい情報が公開され次第、こちらに掲載します。
+        <h1>SOULLINK</h1>
+
+        <div class="hero-sub">
+          EXPLORE THE WORLD
+        </div>
+
+        <div class="hero-line"></div>
+
+        <div class="hero-description">
+          Soullinkに関する情報をまとめた<br>
+          非公式総合データベースサイト。
         </div>
       </div>
     </section>
 
-    <!-- CHARACTER -->
-    <section class="page" id="character">
-      <div class="section-heading">
+
+    <!-- HOME -->
+
+    <section class="page active" id="home">
+
+      <div class="page-header">
         <div>
-          <h2>CHARACTER</h2>
-          <p>キャラクター一覧</p>
-        </div>
-        <span class="section-count" id="characterCount">0 CHARACTERS</span>
-      </div>
-
-      <div class="character-controls" id="filters">
-        <button class="filter-btn active" data-filter="ALL">ALL</button>
-      </div>
-
-      <div class="character-grid" id="characterGrid">
-        <div class="empty" style="grid-column:1/-1">
-          <div class="empty-icon">🌲</div>
-          キャラクター情報はまだ登録されていません。
-        </div>
-      </div>
-    </section>
-
-    <!-- TUTORIAL -->
-    <section class="page" id="tutorial">
-      <div class="section-heading">
-        <div>
-          <h2>TUTORIAL</h2>
-          <p>ゲーム攻略・初心者ガイド</p>
-        </div>
-        <span class="section-count">03 / 04</span>
-      </div>
-
-      <div class="tutorial-grid" id="tutorialList">
-        <div class="empty">
-          <div class="empty-icon">📖</div>
-          チュートリアルは準備中です。
-        </div>
-      </div>
-    </section>
-
-    <!-- SEARCH -->
-    <section class="page" id="search">
-      <div class="section-heading">
-        <div>
-          <h2>SEARCH</h2>
-          <p>キャラクター検索</p>
-        </div>
-        <span class="section-count">04 / 04</span>
-      </div>
-
-      <div class="panel">
-        <div class="search-box">
-          <input id="searchInput" type="search"
-          placeholder="キャラクター名を入力...">
-          <button id="searchButton">SEARCH</button>
-        </div>
-        <div id="searchResults">
-          <div class="empty">
-            キャラクター名を入力して検索してください。
+          <h2 class="page-title">HOME</h2>
+          <div class="page-description">
+            Soullink Information Center
           </div>
         </div>
+        <div class="page-index">01 / HOME</div>
       </div>
+
+      <div class="section-title">EXPLORE</div>
+
+      <div class="quick-grid">
+
+        <div class="quick-card" data-go="announce">
+          <div class="quick-icon">▤</div>
+          <div class="quick-title">ANNOUNCE</div>
+          <div class="quick-description">お知らせ・最新情報</div>
+        </div>
+
+        <div class="quick-card" data-go="character">
+          <div class="quick-icon">♙</div>
+          <div class="quick-title">CHARACTER</div>
+          <div class="quick-description">キャラクター一覧</div>
+        </div>
+
+        <div class="quick-card" data-go="items">
+          <div class="quick-icon">◇</div>
+          <div class="quick-title">ITEM DATABASE</div>
+          <div class="quick-description">アイテム一覧</div>
+        </div>
+
+        <div class="quick-card" data-go="world">
+          <div class="quick-icon">◎</div>
+          <div class="quick-title">WORLD</div>
+          <div class="quick-description">マップ・地域情報</div>
+        </div>
+
+        <div class="quick-card" data-go="tutorial">
+          <div class="quick-icon">▣</div>
+          <div class="quick-title">TUTORIAL</div>
+          <div class="quick-description">攻略・ガイド</div>
+        </div>
+
+        <div class="quick-card" data-go="search">
+          <div class="quick-icon">⌕</div>
+          <div class="quick-title">SEARCH</div>
+          <div class="quick-description">情報を検索</div>
+        </div>
+
+      </div>
+
+      <div class="home-grid">
+
+        <div class="panel home-panel">
+          <div class="home-panel-head">
+            <h3>LATEST ANNOUNCEMENTS</h3>
+            <button class="view-all" data-go="announce">
+              VIEW ALL →
+            </button>
+          </div>
+          <div id="homeAnnouncements"></div>
+        </div>
+
+        <div class="panel home-panel">
+          <div class="home-panel-head">
+            <h3>DATABASE</h3>
+            <button class="view-all" data-go="database">
+              VIEW ALL →
+            </button>
+          </div>
+          <div id="homeDatabase"></div>
+        </div>
+
+      </div>
+
     </section>
 
-    <footer>
-      <strong>Yoca Information Center</strong><br>
-      UNOFFICIAL FAN SITE（非公式ファンサイト）<br>
-      本サイトはファンが制作した非公式サイトであり、
-      ゲーム運営とは関係ありません。<br>
-      掲載情報は古い場合や誤っている場合があります。
-      正確な情報はゲーム内および公式コミュニティをご確認ください。<br>
-      Game Creator : Neverty 様<br>
-      Website Creator : Yoca
+
+    <!-- ANNOUNCE -->
+
+    <section class="page" id="announce">
+
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">ANNOUNCE</h2>
+          <div class="page-description">
+            お知らせ・アップデート・メンテナンス情報
+          </div>
+        </div>
+        <div class="page-index">02 / INFORMATION</div>
+      </div>
+
+      <div class="filter-bar" id="announceFilters">
+        <button class="filter-button active" data-filter="ALL">ALL</button>
+        <button class="filter-button" data-filter="UPDATE">UPDATE</button>
+        <button class="filter-button" data-filter="EVENT">EVENT</button>
+        <button class="filter-button" data-filter="OTHER">OTHER</button>
+      </div>
+
+      <div id="announceList"></div>
+
+    </section>
+
+
+    <!-- CHARACTER -->
+
+    <section class="page" id="character">
+
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">CHARACTER</h2>
+          <div class="page-description">
+            ソウルメイト・キャラクター情報
+          </div>
+        </div>
+        <div class="page-index">03 / CHARACTERS</div>
+      </div>
+
+      <div class="filter-bar" id="characterFilters">
+        <button class="filter-button active" data-filter="ALL">ALL</button>
+      </div>
+
+      <div id="characterGrid" class="data-grid"></div>
+
+    </section>
+
+
+    <!-- ITEMS -->
+
+    <section class="page" id="items">
+
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">ITEM DATABASE</h2>
+          <div class="page-description">
+            ゲーム内アイテム・装備・素材
+          </div>
+        </div>
+        <div class="page-index">04 / ITEMS</div>
+      </div>
+
+      <div class="filter-bar" id="itemFilters">
+        <button class="filter-button active" data-filter="ALL">ALL</button>
+      </div>
+
+      <div id="itemGrid" class="data-grid"></div>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <section class="page" id="search">
+
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">SEARCH</h2>
+          <div class="page-description">
+            サイト内の情報を検索
+          </div>
+        </div>
+        <div class="page-index">05 / SEARCH</div>
+      </div>
+
+      <div class="panel search-area">
+
+        <div class="search-input-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="検索したい名前を入力..."
+          >
+          <button class="search-button" id="searchButton">
+            SEARCH
+          </button>
+        </div>
+
+        <div class="search-types" id="searchTypes">
+          <button class="type-button active" data-type="ALL">ALL</button>
+          <button class="type-button" data-type="CHARACTER">CHARACTER</button>
+          <button class="type-button" data-type="ITEM">ITEM</button>
+          <button class="type-button" data-type="WORLD">WORLD</button>
+        </div>
+
+        <div id="searchResults" class="search-results">
+          <div class="empty-panel">
+            <div class="empty-icon">⌕</div>
+            <div class="empty-title">SEARCH DATABASE</div>
+            <div class="empty-text">
+              検索ワードを入力してください。
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- WORLD -->
+
+    <section class="page" id="world">
+
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">WORLD</h2>
+          <div class="page-description">
+            マップ・地域・自然環境
+          </div>
+        </div>
+        <div class="page-index">06 / WORLD</div>
+      </div>
+
+      <div id="worldGrid" class="world-grid"></div>
+
+    </section>
+
+
+    <!-- TUTORIAL -->
+
+    <section class="page" id="tutorial">
+
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">TUTORIAL</h2>
+          <div class="page-description">
+            初心者ガイド・攻略情報
+          </div>
+        </div>
+        <div class="page-index">07 / GUIDE</div>
+      </div>
+
+      <div id="tutorialList"></div>
+
+    </section>
+
+
+    <!-- EVENT -->
+
+    <section class="page" id="event">
+
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">EVENT</h2>
+          <div class="page-description">
+            イベント情報・開催履歴
+          </div>
+        </div>
+        <div class="page-index">08 / EVENTS</div>
+      </div>
+
+      <div id="eventList"></div>
+
+    </section>
+
+
+    <!-- DATABASE -->
+
+    <section class="page" id="database">
+
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">DATABASE</h2>
+          <div class="page-description">
+            Soullink Information Database
+          </div>
+        </div>
+        <div class="page-index">09 / DATABASE</div>
+      </div>
+
+      <div class="database-grid">
+
+        <div class="database-card" data-go="character">
+          <div class="db-icon">♙</div>
+          <h3>CHARACTER</h3>
+          <p>キャラクター・ソウルメイト情報</p>
+        </div>
+
+        <div class="database-card" data-go="items">
+          <div class="db-icon">◇</div>
+          <h3>ITEMS</h3>
+          <p>アイテム・装備・素材情報</p>
+        </div>
+
+        <div class="database-card" data-go="world">
+          <div class="db-icon">◎</div>
+          <h3>WORLD</h3>
+          <p>ワールド・マップ情報</p>
+        </div>
+
+        <div class="database-card" data-go="announce">
+          <div class="db-icon">▤</div>
+          <h3>ANNOUNCE</h3>
+          <p>アップデート・お知らせ情報</p>
+        </div>
+
+        <div class="database-card" data-go="event">
+          <div class="db-icon">✧</div>
+          <h3>EVENT</h3>
+          <p>イベント情報・履歴</p>
+        </div>
+
+        <div class="database-card" data-go="tutorial">
+          <div class="db-icon">▣</div>
+          <h3>TUTORIAL</h3>
+          <p>攻略・ゲームシステム情報</p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="page" id="about">
+
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">ABOUT</h2>
+          <div class="page-description">
+            About This Website
+          </div>
+        </div>
+        <div class="page-index">10 / ABOUT</div>
+      </div>
+
+      <div class="panel about-block">
+        <h3>ABOUT SOULLINK INFORMATION CENTER</h3>
+        <p>
+          本サイトは、ゲーム「Soullink」に関する情報をまとめた
+          非公式ファンサイトです。
+        </p>
+      </div>
+
+      <div class="panel about-block">
+        <h3>CREDIT</h3>
+        <p>
+          GAME CREATOR<br>
+          Neverty 様<br><br>
+          WEBSITE CREATOR<br>
+          Yoca
+        </p>
+      </div>
+
+      <div class="panel about-block">
+        <h3>DISCLAIMER</h3>
+        <p>
+          本サイトはファンによって制作された非公式サイトであり、
+          ゲームの運営・開発元とは関係ありません。<br>
+          掲載情報は古い場合や誤っている場合があります。
+          正確な情報はゲーム内および公式コミュニティをご確認ください。
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+      <div>
+        <strong>YOCA INFORMATION CENTER</strong><br>
+        SOULLINK DATABASE
+      </div>
+      <div>
+        UNOFFICIAL FAN SITE<br>
+        Game Creator : Neverty 様<br>
+        Website Creator : Yoca
+      </div>
     </footer>
 
   </div>
 </main>
-</div>
+
 
 <script>
-// =====================================
-// DATA
-// ここにキャラクター・お知らせなどを追加
-// =====================================
 
-// キャラクター
-// imageには画像URLを設定できます。
-// categoryはマップ名、rarityはレアリティです。
-const characters = [
-  /*
-  {
-    name: "キャラクター名",
-    category: "FOREST",
-    rarity: "SECRET",
-    image: "",
-    description: "説明"
-  }
-  */
-];
+// ==========================================
+// DATABASE
+// ここにはまだゲームデータを追加しない
+// ==========================================
 
-// お知らせ（上にあるものほど新しい）
-const announcements = [
-  /*
-  {
-    date: "2026.12.14",
-    tag: "UPDATE",
-    title: "アップデート情報",
-    description: "お知らせ内容"
-  }
-  */
-];
+const DATA = {
+  characters: [],
+  items: [],
+  announcements: [],
+  tutorials: [],
+  events: [],
+  worlds: []
+};
 
-// チュートリアル
-const tutorials = [
-  /*
-  {
-    title: "ゲームの始め方",
-    description: "ここに説明を追加します。"
-  }
-  */
-];
 
-// =====================================
+// ==========================================
+// EMPTY STATE
+// ==========================================
+
+function emptyState(title = "NO DATA", description = "現在、掲載情報はありません。") {
+  return `
+    <div class="panel empty-panel">
+      <div class="empty-icon">◇</div>
+      <div class="empty-title">${escapeHTML(title)}</div>
+      <div class="empty-text">${escapeHTML(description)}</div>
+    </div>
+  `;
+}
+
+
+// ==========================================
+// HTML ESCAPE
+// ==========================================
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+
+// ==========================================
 // PAGE NAVIGATION
-// =====================================
-const navButtons = document.querySelectorAll(".nav-btn");
-const pages = document.querySelectorAll(".page");
+// ==========================================
 
-function showPage(pageName) {
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll(".nav-button");
+
+const pageNames = {
+  home:"HOME",
+  announce:"ANNOUNCE",
+  character:"CHARACTER",
+  items:"ITEMS",
+  search:"SEARCH",
+  world:"WORLD",
+  tutorial:"TUTORIAL",
+  event:"EVENT",
+  database:"DATABASE",
+  about:"ABOUT"
+};
+
+function showPage(name) {
+  if (!pageNames[name]) return;
+
   pages.forEach(page => {
-    page.classList.toggle("active", page.id === pageName);
+    page.classList.toggle("active", page.id === name);
   });
 
   navButtons.forEach(button => {
     button.classList.toggle(
       "active",
-      button.dataset.page === pageName
+      button.dataset.page === name
     );
   });
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  document.getElementById("breadcrumbName").textContent =
+    pageNames[name];
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 }
 
 navButtons.forEach(button => {
@@ -587,206 +1373,411 @@ navButtons.forEach(button => {
   });
 });
 
-// =====================================
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.go);
+  });
+});
+
+
+// ==========================================
 // ANNOUNCEMENTS
-// =====================================
+// ==========================================
+
+let announceFilter = "ALL";
+
 function renderAnnouncements() {
-  const list = document.getElementById("announceList");
+  const filtered = announceFilter === "ALL"
+    ? DATA.announcements
+    : DATA.announcements.filter(item =>
+        item.category === announceFilter
+      );
 
-  if (!announcements.length) return;
+  document.getElementById("announceList").innerHTML =
+    filtered.length
+      ? `<div class="list-layout">${
+          filtered.map(item => `
+            <article class="list-entry">
+              <div class="entry-date">
+                ${escapeHTML(item.date)}
+                ・${escapeHTML(item.category)}
+              </div>
+              <h3>${escapeHTML(item.title)}</h3>
+              <p>${escapeHTML(item.description)}</p>
+            </article>
+          `).join("")
+        }</div>`
+      : emptyState("NO ANNOUNCEMENTS","掲載するお知らせはありません。");
 
-  list.innerHTML = announcements.map(item => `
-    <article class="announce-card">
-      <div class="announce-top">
-        <span class="announce-date">${escapeHTML(item.date)}</span>
-        <span class="announce-tag">${escapeHTML(item.tag)}</span>
-      </div>
-      <h3>${escapeHTML(item.title)}</h3>
-      <p>${escapeHTML(item.description)}</p>
-    </article>
-  `).join("");
+  document.getElementById("homeAnnouncements").innerHTML =
+    DATA.announcements.length
+      ? DATA.announcements.slice(0,3).map(item => `
+          <div class="list-entry">
+            <div class="entry-date">${escapeHTML(item.date)}</div>
+            <h3>${escapeHTML(item.title)}</h3>
+          </div>
+        `).join("")
+      : emptyState("NO DATA","お知らせはまだありません。");
 }
 
-// =====================================
-// CHARACTER
-// =====================================
-let currentFilter = "ALL";
+document.getElementById("announceFilters")
+.addEventListener("click",event=>{
+  const button=event.target.closest("[data-filter]");
+  if(!button)return;
+
+  announceFilter=button.dataset.filter;
+
+  document.querySelectorAll("#announceFilters button")
+    .forEach(b=>b.classList.toggle("active",b===button));
+
+  renderAnnouncements();
+});
+
+
+// ==========================================
+// CHARACTER DATABASE
+// ==========================================
+
+let characterFilter="ALL";
 
 function renderCharacters() {
-  const grid = document.getElementById("characterGrid");
-  const count = document.getElementById("characterCount");
-  const filters = document.getElementById("filters");
-
-  const categories = [...new Set(
-    characters.map(character => character.category)
+  const categories=[...new Set(
+    DATA.characters.map(item=>item.category).filter(Boolean)
   )];
 
-  filters.innerHTML = `
-    <button class="filter-btn ${currentFilter === "ALL" ? "active" : ""}"
-    data-filter="ALL">ALL</button>
-    ${categories.map(category => `
-      <button class="filter-btn ${
-        currentFilter === category ? "active" : ""
+  const filters=document.getElementById("characterFilters");
+
+  filters.innerHTML=`
+    <button class="filter-button ${
+      characterFilter==="ALL"?"active":""
+    }" data-filter="ALL">ALL</button>
+    ${categories.map(category=>`
+      <button class="filter-button ${
+        characterFilter===category?"active":""
       }" data-filter="${escapeHTML(category)}">
         ${escapeHTML(category)}
       </button>
     `).join("")}
   `;
 
-  filters.querySelectorAll("button").forEach(button => {
-    button.addEventListener("click", () => {
-      currentFilter = button.dataset.filter;
-      renderCharacters();
-    });
-  });
+  const filtered=characterFilter==="ALL"
+    ?DATA.characters
+    :DATA.characters.filter(item=>item.category===characterFilter);
 
-  const filtered = currentFilter === "ALL"
-    ? characters
-    : characters.filter(c => c.category === currentFilter);
-
-  count.textContent = `${filtered.length} CHARACTERS`;
-
-  if (!filtered.length) {
-    grid.innerHTML = `
-      <div class="empty" style="grid-column:1/-1">
-        <div class="empty-icon">🌿</div>
-        キャラクター情報はまだ登録されていません。
-      </div>`;
-    return;
-  }
-
-  grid.innerHTML = filtered.map((character, index) => `
-    <article class="character-card"
-    data-index="${characters.indexOf(character)}">
-      <div class="character-image">
-        ${character.image
-          ? `<img src="${escapeHTML(character.image)}"
-             alt="${escapeHTML(character.name)}"
-             loading="lazy">`
-          : "NO IMAGE"}
-      </div>
-      <div class="character-info">
-        <div class="character-rarity">
-          ${escapeHTML(character.rarity)}
+  document.getElementById("characterGrid").innerHTML=
+    filtered.length
+    ?filtered.map(item=>`
+      <article class="data-card">
+        <div class="data-card-image">
+          ${item.image
+            ?`<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">`
+            :"NO IMAGE"}
         </div>
-        <h3>${escapeHTML(character.name)}</h3>
-        <p>${escapeHTML(character.category)}</p>
-      </div>
-    </article>
-  `).join("");
-
-  grid.querySelectorAll(".character-card").forEach(card => {
-    card.addEventListener("click", () => {
-      const character = characters[Number(card.dataset.index)];
-      alert(
-        character.name + "\n" +
-        character.category + "\n" +
-        character.rarity + "\n\n" +
-        (character.description || "説明はありません。")
-      );
-    });
-  });
+        <div class="data-card-info">
+          <div class="data-card-category">
+            ${escapeHTML(item.category)}
+          </div>
+          <div class="data-card-name">
+            ${escapeHTML(item.name)}
+          </div>
+          <div class="data-card-description">
+            ${escapeHTML(item.rarity||"")}
+          </div>
+        </div>
+      </article>
+    `).join("")
+    :emptyState("NO CHARACTERS","キャラクター情報はまだありません。");
 }
 
-// =====================================
-// TUTORIAL
-// =====================================
-function renderTutorials() {
-  const list = document.getElementById("tutorialList");
+document.getElementById("characterFilters")
+.addEventListener("click",event=>{
+  const button=event.target.closest("[data-filter]");
+  if(!button)return;
+  characterFilter=button.dataset.filter;
+  renderCharacters();
+});
 
-  if (!tutorials.length) return;
 
-  list.innerHTML = tutorials.map((item, index) => `
-    <article class="tutorial-item">
-      <div class="tutorial-number">
-        ${String(index + 1).padStart(2,"0")}
-      </div>
-      <div>
-        <h3>${escapeHTML(item.title)}</h3>
-        <p>${escapeHTML(item.description)}</p>
-      </div>
-    </article>
-  `).join("");
+// ==========================================
+// ITEM DATABASE
+// ==========================================
+
+let itemFilter="ALL";
+
+function renderItems() {
+  const categories=[...new Set(
+    DATA.items.map(item=>item.category).filter(Boolean)
+  )];
+
+  document.getElementById("itemFilters").innerHTML=`
+    <button class="filter-button ${
+      itemFilter==="ALL"?"active":""
+    }" data-filter="ALL">ALL</button>
+    ${categories.map(category=>`
+      <button class="filter-button ${
+        itemFilter===category?"active":""
+      }" data-filter="${escapeHTML(category)}">
+        ${escapeHTML(category)}
+      </button>
+    `).join("")}
+  `;
+
+  const filtered=itemFilter==="ALL"
+    ?DATA.items
+    :DATA.items.filter(item=>item.category===itemFilter);
+
+  document.getElementById("itemGrid").innerHTML=
+    filtered.length
+    ?filtered.map(item=>`
+      <article class="data-card">
+        <div class="data-card-image">
+          ${item.image
+            ?`<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">`
+            :"NO IMAGE"}
+        </div>
+        <div class="data-card-info">
+          <div class="data-card-category">
+            ${escapeHTML(item.category)}
+          </div>
+          <div class="data-card-name">
+            ${escapeHTML(item.name)}
+          </div>
+          <div class="data-card-description">
+            ${escapeHTML(item.description||"")}
+          </div>
+        </div>
+      </article>
+    `).join("")
+    :emptyState("NO ITEMS","アイテム情報はまだありません。");
 }
 
-// =====================================
+document.getElementById("itemFilters")
+.addEventListener("click",event=>{
+  const button=event.target.closest("[data-filter]");
+  if(!button)return;
+  itemFilter=button.dataset.filter;
+  renderItems();
+});
+
+
+// ==========================================
 // SEARCH
-// =====================================
-function searchCharacters() {
-  const query = document.getElementById("searchInput")
+// ==========================================
+
+let searchType="ALL";
+
+function searchDatabase() {
+  const query=document.getElementById("searchInput")
     .value.trim().toLowerCase();
 
-  const results = document.getElementById("searchResults");
+  const output=document.getElementById("searchResults");
 
-  if (!query) {
-    results.innerHTML = `
-      <div class="empty">検索ワードを入力してください。</div>`;
+  if(!query){
+    output.innerHTML=emptyState(
+      "ENTER SEARCH WORD",
+      "検索したい名前を入力してください。"
+    );
     return;
   }
 
-  const matched = characters.filter(character =>
-    character.name.toLowerCase().includes(query) ||
-    character.category.toLowerCase().includes(query) ||
-    character.rarity.toLowerCase().includes(query)
-  );
+  const sources=[
+    {
+      type:"CHARACTER",
+      data:DATA.characters,
+      icon:"♙"
+    },
+    {
+      type:"ITEM",
+      data:DATA.items,
+      icon:"◇"
+    },
+    {
+      type:"WORLD",
+      data:DATA.worlds,
+      icon:"◎"
+    }
+  ];
 
-  if (!matched.length) {
-    results.innerHTML = `
-      <div class="empty">
-        該当するキャラクターは見つかりませんでした。
-      </div>`;
+  let results=[];
+
+  sources.forEach(source=>{
+    if(searchType!=="ALL"&&searchType!==source.type)return;
+
+    source.data.forEach(item=>{
+      const searchable=[
+        item.name,
+        item.category,
+        item.description,
+        item.rarity
+      ].join(" ").toLowerCase();
+
+      if(searchable.includes(query)){
+        results.push({
+          ...item,
+          type:source.type,
+          icon:source.icon
+        });
+      }
+    });
+  });
+
+  if(!results.length){
+    output.innerHTML=emptyState(
+      "NO RESULTS",
+      "一致する情報は見つかりませんでした。"
+    );
     return;
   }
 
-  results.innerHTML = `
-    <p style="font-size:11px;color:#849187;margin-bottom:12px">
-      ${matched.length}件見つかりました
-    </p>
-    <div class="search-result">
-      ${matched.map(character => `
-        <article class="result-card">
-          <div class="result-image">
-            ${character.image
-              ? `<img src="${escapeHTML(character.image)}" alt="">`
-              : "NO IMAGE"}
+  output.innerHTML=`
+    <div class="section-caption">
+      ${results.length} RESULTS FOUND
+    </div>
+    ${results.map(item=>`
+      <div class="result-row">
+        <div class="result-image">
+          ${item.icon}
+        </div>
+        <div>
+          <div class="result-name">
+            ${escapeHTML(item.name)}
           </div>
-          <div>
-            <h3>${escapeHTML(character.name)}</h3>
-            <p>
-              ${escapeHTML(character.category)}
-              ・${escapeHTML(character.rarity)}
-            </p>
+          <div class="result-type">
+            ${escapeHTML(item.type)}
           </div>
-        </article>
-      `).join("")}
-    </div>`;
+        </div>
+      </div>
+    `).join("")}
+  `;
 }
 
 document.getElementById("searchButton")
-  .addEventListener("click", searchCharacters);
+.addEventListener("click",searchDatabase);
 
 document.getElementById("searchInput")
-  .addEventListener("keydown", event => {
-    if (event.key === "Enter") searchCharacters();
-  });
+.addEventListener("keydown",event=>{
+  if(event.key==="Enter")searchDatabase();
+});
 
-// =====================================
-// SECURITY
-// =====================================
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+document.getElementById("searchTypes")
+.addEventListener("click",event=>{
+  const button=event.target.closest("[data-type]");
+  if(!button)return;
+
+  searchType=button.dataset.type;
+
+  document.querySelectorAll(".type-button")
+    .forEach(b=>b.classList.toggle("active",b===button));
+
+  if(document.getElementById("searchInput").value.trim()){
+    searchDatabase();
+  }
+});
+
+
+// ==========================================
+// WORLD
+// ==========================================
+
+function renderWorld() {
+  const world=document.getElementById("worldGrid");
+
+  world.innerHTML=DATA.worlds.length
+    ?DATA.worlds.map(item=>`
+      <article class="world-card">
+        ${item.image
+          ?`<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">`
+          :""}
+        <span>${escapeHTML(item.name)}</span>
+      </article>
+    `).join("")
+    :emptyState("NO WORLD DATA","ワールド情報はまだありません。");
 }
 
+
+// ==========================================
+// TUTORIAL
+// ==========================================
+
+function renderTutorials() {
+  document.getElementById("tutorialList").innerHTML=
+    DATA.tutorials.length
+    ?`<div class="list-layout">${
+      DATA.tutorials.map(item=>`
+        <article class="list-entry">
+          <h3>${escapeHTML(item.title)}</h3>
+          <p>${escapeHTML(item.description)}</p>
+        </article>
+      `).join("")
+    }</div>`
+    :emptyState("NO TUTORIAL","攻略情報はまだありません。");
+}
+
+
+// ==========================================
+// EVENTS
+// ==========================================
+
+function renderEvents() {
+  document.getElementById("eventList").innerHTML=
+    DATA.events.length
+    ?`<div class="list-layout">${
+      DATA.events.map(item=>`
+        <article class="list-entry">
+          <div class="entry-date">${escapeHTML(item.date)}</div>
+          <h3>${escapeHTML(item.title)}</h3>
+          <p>${escapeHTML(item.description)}</p>
+        </article>
+      `).join("")
+    }</div>`
+    :emptyState("NO EVENTS","イベント情報はまだありません。");
+}
+
+
+// ==========================================
+// HOME DATABASE
+// ==========================================
+
+function renderHomeDatabase() {
+  const counts=[
+    ["CHARACTERS",DATA.characters.length],
+    ["ITEMS",DATA.items.length],
+    ["ANNOUNCEMENTS",DATA.announcements.length],
+    ["EVENTS",DATA.events.length]
+  ];
+
+  document.getElementById("homeDatabase").innerHTML=
+    counts.map(item=>`
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        padding:12px 0;
+        border-bottom:1px solid #edf0ea;
+        font-size:11px;
+      ">
+        <span style="color:#788579">${item[0]}</span>
+        <strong>${item[1]}</strong>
+      </div>
+    `).join("");
+}
+
+
+// ==========================================
 // INITIALIZE
-renderAnnouncements();
-renderCharacters();
-renderTutorials();
+// ==========================================
+
+function initialize() {
+  renderAnnouncements();
+  renderCharacters();
+  renderItems();
+  renderWorld();
+  renderTutorials();
+  renderEvents();
+  renderHomeDatabase();
+}
+
+initialize();
+
 </script>
 
 </body>
